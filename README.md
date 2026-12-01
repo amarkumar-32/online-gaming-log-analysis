@@ -630,14 +630,6 @@ For major changes, open an issue first to discuss the proposal.
 
 This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for the full license text.
 
-## Author
-
-**Amar Kumar**
-
-- GitHub: https://github.com/amarkumar-32
-- Project repository: https://github.com/amarkumar-32/online-gaming-log-analysis
-- Live application: https://online-gaming-log-analysis.streamlit.app/
-
 ---
 
 **NEXUS — Turning Data Into Intelligence.**
