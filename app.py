@@ -99,10 +99,39 @@ def _db_settings():
 
 
 
+
 @st.cache_resource
 def get_engine():
-    url = URL.create("mysql+pymysql", **_db_settings())
-    return create_engine(url, pool_pre_ping=True)
+    settings = _db_settings()
+
+    # Enable verified TLS for TiDB Cloud.
+    is_cloud = settings["host"] not in (
+        "127.0.0.1",
+        "localhost",
+        "::1",
+    )
+
+    query = (
+        {
+            "ssl_verify_cert": "true",
+            "ssl_verify_identity": "true",
+        }
+        if is_cloud
+        else {}
+    )
+
+    url = URL.create(
+        "mysql+pymysql",
+        **settings,
+        query=query,
+    )
+
+    return create_engine(
+        url,
+        pool_pre_ping=True,
+        pool_recycle=300,
+    )
+
 
 
 @st.cache_data(ttl=60, show_spinner="Reading table...")
