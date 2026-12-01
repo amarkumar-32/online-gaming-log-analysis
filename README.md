@@ -1,427 +1,374 @@
 # ◈ NEXUS — Online Gaming Log Analysis
 
+## 👥 Project Contributors
+
+This project was developed collaboratively, with significant contributions from **Amogh Poonakar**.
+
+- **Amogh Poonakar** — Major development and implementation contributions.
+  - GitHub: [@amoghpoonakar](https://github.com/amoghpoonakar)
+- **Amar Kumar** — Project development, integration, documentation, deployment, and project maintenance.
+
+Both contributors contributed to bringing this project to completion.
+
+
+
 ### A Universal Data Intelligence & Big Data Analytics Platform
 
-\<p align="center">
-&#x20; \<strong>Explore. Analyze. Visualize. Understand.\</strong>
-\</p>
+**Explore. Analyze. Visualize. Understand.**
 
-\<p align="center">
-&#x20; An interactive analytics platform that transforms raw gaming logs and structured datasets into meaningful insights using Python, Streamlit, MySQL, Apache Hadoop and Apache Sqoop.
-\</p>
+NEXUS is an interactive analytics platform that turns gaming logs and other structured datasets into useful insights. It combines Python, Streamlit, MySQL-compatible databases, Apache Hadoop, and Apache Sqoop in a practical data engineering and analytics project.
 
-\<p align="center">
-&#x20; \<a href="[https://online-gaming-log-analysis.streamlit.app/](https://online-gaming-log-analysis.streamlit.app/)">🚀 Live Demo\</a> •
-&#x20; \<a href="[https://github.com/amarkumar-32/online-gaming-log-analysis](https://github.com/amarkumar-32/online-gaming-log-analysis)">📂 Source Code\</a> •
-&#x20; \<a href="#-getting-started">Getting Started\</a> •
-&#x20; \<a href="#-contributing">Contributing\</a>
-\</p>
+**Live Demo:** https://online-gaming-log-analysis.streamlit.app/  
+**Source Code:** https://github.com/amarkumar-32/online-gaming-log-analysis
 
 ---
 
-## 🚀 Live Application
+## Table of Contents
 
-**Try NEXUS here:**
-
-[https://online-gaming-log-analysis.streamlit.app/](https://online-gaming-log-analysis.streamlit.app/)
-
-NEXUS is designed to be more than a gaming analytics dashboard. It can also be used as a general-purpose data exploration tool for structured CSV, Excel and MySQL datasets.
-
-No programming knowledge is required to explore a dataset through the dashboard.
-
----
-
-## 📌 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [Technology Stack](#-technology-stack)
-- [Sample Dataset](#-sample-dataset)
-- [Getting Started](#-getting-started)
-- [Using Your Own Dataset](#-using-your-own-dataset)
-- [Database Configuration](#-database-configuration)
-- [Cloud Deployment](#-cloud-deployment)
-- [Apache Hadoop and Sqoop](#-apache-hadoop-and-sqoop)
-- [Project Structure](#-project-structure)
-- [Troubleshooting](#-troubleshooting)
-- [Security](#-security)
-- [Future Improvements](#-future-improvements)
-- [Contributing](#-contributing)
-- [License](#-license)
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Technology Stack](#technology-stack)
+- [Sample Dataset](#sample-dataset)
+- [Run NEXUS Locally](#run-nexus-locally)
+  - [Using Python](#option-1-run-using-python)
+  - [Using Docker](#option-2-run-using-docker)
+- [Use Your Own Dataset](#use-your-own-dataset)
+- [Database Configuration](#database-configuration)
+- [Cloud Deployment](#cloud-deployment)
+- [Hadoop and Sqoop Workflow](#hadoop-and-sqoop-workflow)
+- [Repository Structure](#repository-structure)
+- [Troubleshooting](#troubleshooting)
+- [Security Notes](#security-notes)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
-Online gaming platforms generate large amounts of gameplay data, including player activity, match statistics, scores, kills, deaths, game modes and timestamps.
+Online gaming platforms produce gameplay data such as player activity, match statistics, scores, kills, deaths, game modes, and event timestamps. As these datasets grow, manually exploring them becomes difficult.
 
-Analyzing this information manually becomes difficult as datasets grow.
+NEXUS demonstrates a workflow for storing, importing, exploring, and visualizing structured data.
 
-**NEXUS — Online Gaming Log Analysis** addresses this problem through a data engineering and analytics workflow.
+The project has two related but distinct parts:
 
-The project demonstrates how data can be:
+1. **Big Data ingestion:** MySQL data can be imported into Hadoop Distributed File System (HDFS) using Apache Sqoop.
+2. **Interactive analytics:** The Streamlit application can explore uploaded CSV/Excel files or data stored in a MySQL-compatible database.
 
-1. Stored in a relational database.
-2. Imported into a distributed storage environment using Apache Sqoop.
-3. Stored and managed through Hadoop Distributed File System (HDFS).
-4. Explored through an interactive analytics dashboard.
-5. Connected to a cloud-hosted database for public application access.
+The dashboard is designed to be reusable with structured datasets beyond gaming logs.
 
-The dashboard also supports user-provided datasets, making it useful beyond the original gaming use case.
+## Features
 
-### Main objectives
+### Universal dataset input
 
-- Demonstrate a practical Big Data ingestion workflow.
-- Understand database-to-Hadoop data transfer.
-- Explore and analyze structured datasets.
-- Generate interactive visualizations without writing SQL or Python.
-- Provide a reusable analytics interface.
-- Deploy a database-connected analytics application to the cloud.
+- Upload CSV files.
+- Upload Excel files (`.xlsx`; `.xls` may require the appropriate optional dependency).
+- Connect to a MySQL-compatible database.
+- Automatically identify numeric, categorical, and date-like columns.
 
----
+### Interactive visualizations
 
-## ✨ Key Features
+Create charts with Plotly:
 
-### 1. Universal Dataset Support
+| Chart | Typical use |
+|---|---|
+| Bar | Compare categories |
+| Line | Explore trends |
+| Area | View changes over time |
+| Scatter | Examine relationships |
+| Histogram | Inspect distributions |
+| Box | Explore spread and outliers |
+| Pie | Compare proportions |
+| Heatmap | Explore numeric correlations |
 
-Upload your own structured datasets and explore them immediately.
+Available charts depend on the selected columns and their data types.
 
-Supported formats:
+### Data exploration and profiling
 
-- CSV (`.csv`)
-- Excel (`.xlsx`)
-- Excel 97–2003 (`.xls`), where supported by the installed dependencies
-- MySQL database tables
+- Inspect rows in a data grid.
+- Apply filters to supported columns.
+- View column types and unique-value counts.
+- Inspect missing values and summary statistics.
+- Review data-quality information.
+- Export the displayed/filtered data as CSV.
 
-The application automatically identifies numeric, categorical and date-related columns.
+### Database connectivity
 
-### 2. Interactive Analytics Dashboard
+The application supports local MySQL and compatible hosted databases such as TiDB Cloud. Remote database connections use TLS verification.
 
-Generate visualizations using different chart types:
+### NEXUS interface
 
-| Visualization | Purpose                     |
-| ------------- | --------------------------- |
-| Bar Chart     | Compare categories          |
-| Line Chart    | Analyze trends              |
-| Area Chart    | Observe cumulative patterns |
-| Scatter Plot  | Identify relationships      |
-| Histogram     | Understand distributions    |
-| Box Plot      | Analyze spread and outliers |
-| Pie Chart     | Compare proportions         |
-| Heatmap       | Explore correlations        |
+The dashboard uses a dark, cyber-inspired visual style with cyan highlights and contrasting accent colours.
 
-Charts are interactive and powered by Plotly.
+## Architecture
 
-### 3. Automatic Column Profiling
+NEXUS contains two workflows. The Hadoop/Sqoop workflow is not automatically launched by the Streamlit dashboard.
 
-Understand your dataset through automatically generated column information.
-
-Includes:
-
-- Data type identification
-- Unique value counts
-- Missing value analysis
-- Numeric summaries
-- Categorical summaries
-- Date column identification
-
-### 4. Dynamic Data Filtering
-
-Explore datasets using automatically generated filters.
-
-Filter supported columns by their available values and examine specific subsets of records.
-
-### 5. Data Grid
-
-- Browse records in an interactive table.
-- Search through the dataset.
-- Examine filtered results.
-- Export data as CSV.
-
-### 6. Data Quality Analysis
-
-Identify common data quality issues, including:
-
-- Missing values
-- Duplicate records
-- Column-level statistics
-- Potential data inconsistencies
-
-### 7. Database Connectivity
-
-Connect the dashboard to:
-
-- Local MySQL
-- Dockerized MySQL
-- TiDB Cloud using the MySQL-compatible connection interface
-
-Database credentials are configured separately from the application source code.
-
-### 8. Cyber-Inspired Interface
-
-NEXUS uses a futuristic data intelligence interface featuring:
-
-- Dark navy background
-- Cyan holographic highlights
-- Amber and violet accents
-- Interactive dashboard components
-- Responsive analytics layout
-
----
-
-## 🏗️ System Architecture
-
-The project contains two connected workflows: a Big Data ingestion demonstration and a flexible analytics application.
-
-### Big Data ingestion workflow
+### 1. Big Data ingestion workflow
 
 ```text
-       MySQL Database
-              |
-              |
-       Apache Sqoop
-              |
-              |
-       Hadoop HDFS
-              |
-              |
-      Distributed Storage
-              |
-              |
-      Export / Data Access
-              |
-              |
-       Analytics Dataset
+MySQL Database
+      |
+      v
+ Apache Sqoop
+      |
+      v
+ Hadoop HDFS
+      |
+      v
+Export / Data Access
+      |
+      v
+Analytics Dataset
 ```
 
-### Analytics application workflow
+### 2. Dashboard workflow
 
 ```text
-     User Dataset / MySQL / TiDB
-                 |
-                 |
-           Data Loading
-                 |
-                 |
-       Python + Pandas
-                 |
-                 |
-       Automatic Profiling
-                 |
-                 |
-        Data Processing
-                 |
-                 |
-       Plotly Visualizations
-                 |
-                 |
-        Streamlit Dashboard
-                 |
-                 |
-           User Insights
+CSV / Excel Upload       MySQL-compatible Database
+         |                         |
+         +------------+------------+
+                      |
+                      v
+                Data Loading
+                      |
+                      v
+                Python / Pandas
+                      |
+                      v
+             Profiling and Filtering
+                      |
+                      v
+              Plotly Visualizations
+                      |
+                      v
+              Streamlit Dashboard
 ```
 
-**Important:** The Hadoop/Sqoop workflow is a separate ingestion component. The Streamlit dashboard currently reads from MySQL-compatible databases or uploaded files; it does not directly execute Hadoop jobs or query HDFS.
+**Scope note:** The current Streamlit application reads uploaded files or database tables. It does not directly submit Hadoop jobs or query HDFS. The Hadoop/Sqoop component demonstrates a separate database-to-HDFS ingestion workflow.
 
----
+## Technology Stack
 
-## 🛠️ Technology Stack
+| Technology | Role |
+|---|---|
+| Python | Application development |
+| Streamlit | Interactive web application |
+| Pandas | Data loading and manipulation |
+| NumPy | Numerical operations |
+| Plotly | Interactive charts |
+| SQLAlchemy | Database connection management |
+| PyMySQL | MySQL protocol driver |
+| MySQL | Relational database |
+| TiDB Cloud | Hosted MySQL-compatible database |
+| Apache Hadoop / HDFS | Distributed storage |
+| Apache Sqoop | Relational database-to-Hadoop import |
+| Docker | Containerization |
+| Git and GitHub | Version control |
+| Streamlit Community Cloud | Application hosting |
 
-| Technology                | Purpose                          |
-| ------------------------- | -------------------------------- |
-| Python                    | Application development          |
-| Streamlit                 | Interactive dashboard            |
-| Pandas                    | Data manipulation                |
-| NumPy                     | Numerical operations             |
-| Plotly                    | Interactive visualizations       |
-| SQLAlchemy                | Database connectivity            |
-| PyMySQL                   | MySQL-compatible database driver |
-| MySQL 8                   | Relational database              |
-| TiDB Cloud                | Hosted MySQL-compatible database |
-| Apache Hadoop 2.7.7       | Distributed storage environment  |
-| HDFS                      | Distributed file storage         |
-| Apache Sqoop 1.4.7        | Database-to-Hadoop data transfer |
-| Docker                    | Containerization                 |
-| Git & GitHub              | Version control                  |
-| Streamlit Community Cloud | Application deployment           |
+## Sample Dataset
 
----
+The repository includes `gaming_logs.csv`, containing approximately 10,000 sample gaming-log records.
 
-## 📊 Sample Dataset
+| Column | Description |
+|---|---|
+| `log_id` | Unique log identifier |
+| `player_id` | Player identifier |
+| `game_name` | Game name |
+| `event_type` | Gameplay event type |
+| `kills` | Number of kills |
+| `deaths` | Number of deaths |
+| `score` | Player score |
+| `match_duration` | Match duration |
+| `game_mode` | Game mode, such as SOLO, DUO, or SQUAD |
+| `event_date` | Event date/time |
 
-The repository includes a sample gaming dataset:
+Example questions to explore:
 
-`gaming_logs.csv`
-
-It contains approximately **10,000 gaming log records**.
-
-### Dataset schema
-
-| Column           | Description            |
-| ---------------- | ---------------------- |
-| `log_id`         | Unique log identifier  |
-| `player_id`      | Player identifier      |
-| `game_name`      | Name of the game       |
-| `event_type`     | Type of gameplay event |
-| `kills`          | Number of kills        |
-| `deaths`         | Number of deaths       |
-| `score`          | Player score           |
-| `match_duration` | Match duration         |
-| `game_mode`      | SOLO, DUO or SQUAD     |
-| `event_date`     | Event timestamp        |
-
-### Example analysis questions
-
-- Which game mode has the highest number of records?
-- What is the average player score?
+- Which game mode has the most records?
+- What is the average score?
 - How are kills and deaths distributed?
-- Which game events occur most frequently?
-- How do gaming activities change over time?
-- Are there relationships between match duration and score?
+- Which event types occur most often?
+- How does activity change over time?
+- Is match duration related to score?
 
-The included dataset is intended for demonstration and experimentation.
+The included data is for demonstration and experimentation, not a representation of real player behaviour.
 
 ---
 
-## 💻 Getting Started
+## Run NEXUS Locally
 
-There are two ways to run NEXUS locally.
+You can run the dashboard with Python. Use Docker if you also want to run the containerized database setup included in the repository.
 
-### Option 1: Run using Docker (Recommended)
+### Prerequisites
 
-**Prerequisites**
+For the Python setup:
 
-- Docker Desktop (Windows/macOS) or Docker Engine with Docker Compose (Linux)
 - Git
-
-#### Step 1. Clone the repository
-
-```bash
-git clone https://github.com/amarkumar-32/online-gaming-log-analysis.git
-
-cd online-gaming-log-analysis
-```
-
-#### Step 2. Create your environment file
-
-```bash
-cp .env.example .env
-```
-
-Open `.env` and set your own strong database password:
-
-```dotenv
-MYSQL_ROOT_PASSWORD=your_strong_private_password
-```
-
-Never upload this file to GitHub.
-
-#### Step 3. Start the application
-
-```bash
-docker compose up -d --build
-```
-
-Docker Compose starts:
-
-- MySQL database
-- NEXUS Streamlit dashboard
-
-#### Step 4. Open the dashboard
-
-Visit:
-
-[http://localhost:8501](http://localhost:8501)
-
-#### Step 5. Stop the application
-
-```bash
-docker compose down
-```
-
-To also delete the persistent MySQL database volume:
-
-```bash
-docker compose down -v
-```
-
-**Warning:** The `-v` option deletes the database volume and its stored data.
-
----
-
-### Option 2: Run directly using Python
-
-**Prerequisites**
-
-- Python 3.10–3.12 (Python 3.12 is used by the Docker image)
+- Python version supported by the dependencies in `requirements.txt`
 - pip
 
-#### Step 1. Clone the repository
+For the Docker setup:
+
+- Git
+- Docker Desktop or Docker Engine
+- Docker Compose
+
+### Option 1: Run using Python
+
+#### 1. Clone the repository
 
 ```bash
 git clone https://github.com/amarkumar-32/online-gaming-log-analysis.git
-
 cd online-gaming-log-analysis
 ```
 
-#### Step 2. Create a virtual environment
+#### 2. Create and activate a virtual environment
+
+macOS/Linux:
 
 ```bash
-python -m venv .venv
-```
-
-Activate it:
-
-**macOS/Linux**
-
-```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**Windows**
+Windows PowerShell:
 
 ```powershell
-.venv\Scripts\activate
+py -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-#### Step 3. Install dependencies
+#### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-#### Step 4. Run the application
+#### 4. Start the dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal, usually:
+Open the local URL printed in the terminal. It is usually:
 
-[http://localhost:8501](http://localhost:8501)
+http://localhost:8501
 
-You can immediately use the CSV/Excel upload option without configuring a database.
+You can use the CSV/Excel upload option without configuring a database.
+
+### Option 2: Run using Docker
+
+The repository includes a Docker Compose setup for the application and MySQL database. Review `docker-compose.yml` before running it so you understand the services, ports, and persistent volumes it creates.
+
+#### 1. Clone the repository
+
+```bash
+git clone https://github.com/amarkumar-32/online-gaming-log-analysis.git
+cd online-gaming-log-analysis
+```
+
+#### 2. Create your private environment file
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set a strong password:
+
+```dotenv
+MYSQL_ROOT_PASSWORD=replace_with_a_strong_private_password
+```
+
+Do not commit or share `.env`.
+
+#### 3. Build and start the services
+
+```bash
+docker compose up -d --build
+```
+
+#### 4. Open the dashboard
+
+http://localhost:8501
+
+#### 5. Inspect or stop the services
+
+```bash
+docker compose ps
+docker compose logs
+docker compose down
+```
+
+To remove the Compose volumes as well:
+
+```bash
+docker compose down -v
+```
+
+**Warning:** `docker compose down -v` deletes the persistent database volume and its data. Use it only when you intentionally want to remove that data.
 
 ---
 
-## 📁 Using Your Own Dataset
-
-NEXUS is designed to work with different structured datasets.
+## Use Your Own Dataset
 
 ### Method 1: Upload a file
 
-1. Launch NEXUS.
+1. Open NEXUS.
 2. Select **Upload CSV / Excel** in the sidebar.
-3. Upload your dataset.
-4. Explore the automatically detected columns.
-5. Apply filters.
-6. Generate visualizations.
-7. Download filtered data as CSV.
+3. Choose a CSV or supported Excel file.
+4. Explore the detected columns.
+5. Apply available filters.
+6. Choose columns for a visualization.
+7. Export the displayed data as CSV if needed.
 
-### Method 2: Connect a MySQL database
+For best results, use a file with a header row and consistent column types. Very large files may require more memory than the hosting environment provides.
 
-Configure the database connection using environment variables or Streamlit secrets.
+### Method 2: Connect a database
+
+Configure the database connection with the environment variables or Streamlit secrets described below. Select the database source in the dashboard and choose an available table.
+
+### Method 3: Load files into MySQL
+
+The repository includes `scripts/load_csv_to_mysql.py` for loading supported files into MySQL. Check the script's command-line help before using it:
+
+```bash
+python scripts/load_csv_to_mysql.py --help
+```
+
+For a local Python environment, a typical invocation is:
+
+```bash
+python scripts/load_csv_to_mysql.py path/to/your_dataset_folder
+```
+
+If using Docker, the file must be available inside the container. The exact service name and mount path depend on `docker-compose.yml`; check those values before running a container command.
+
+The loader's overwrite behaviour and supported file formats are determined by the script. Back up important tables before replacing data.
+
+---
+
+## Database Configuration
+
+The application reads these settings:
+
+| Setting | Purpose |
+|---|---|
+| `MYSQL_HOST` | Database hostname |
+| `MYSQL_PORT` | Database port |
+| `MYSQL_USER` | Database username |
+| `MYSQL_PASSWORD` | Database password |
+| `MYSQL_DATABASE` | Database name |
+
+For a local MySQL setup, the host and port depend on your installation and Docker port mapping. For example, a local Docker mapping may expose MySQL on `127.0.0.1:3307`.
+
+### Local Streamlit secrets
+
+You can create `.streamlit/secrets.toml` for local Streamlit development:
 
 ```toml
 MYSQL_HOST = "127.0.0.1"
@@ -431,125 +378,75 @@ MYSQL_PASSWORD = "your_private_password"
 MYSQL_DATABASE = "gaming_db"
 ```
 
-These are example local settings. Replace them with your own database configuration.
+Change these values to match your database. Keep this file private and do not commit it.
 
-### Method 3: Load CSV/Excel files into MySQL
+### TiDB Cloud
 
-Create a folder named `dataset` in the project root.
+NEXUS can connect to TiDB Cloud through its MySQL-compatible endpoint.
 
-Place your CSV or Excel files inside it.
+1. Create a TiDB cluster and database.
+2. Import your data into a table.
+3. Copy the connection hostname, port, and full username from the TiDB connection panel.
+4. Configure the credentials in Streamlit secrets.
+5. Configure TiDB's authorized network rules to permit the deployed app to connect.
 
-For Docker:
-
-```bash
-docker compose exec app python scripts/load_csv_to_mysql.py /app/dataset
-```
-
-Without Docker:
-
-```bash
-python scripts/load_csv_to_mysql.py dataset/
-```
-
-Each file is loaded as a table named after the file. For example:
-
-`gaming_logs.csv` → `gaming_logs`
-
-The loader does not overwrite existing tables by default. Use `--replace` when you intentionally want to replace a table.
-
----
-
-## 🗄️ Database Configuration
-
-The application reads the following environment variables:
-
-| Variable         | Local default | Description       |
-| ---------------- | ------------- | ----------------- |
-| `MYSQL_HOST`     | `127.0.0.1`   | Database host     |
-| `MYSQL_PORT`     | `3307`        | Database port     |
-| `MYSQL_USER`     | `root`        | Database username |
-| `MYSQL_PASSWORD` | Required      | Database password |
-| `MYSQL_DATABASE` | `gaming_db`   | Database name     |
-
-The Docker Compose configuration uses the internal MySQL service hostname and container port.
-
-### TiDB Cloud integration
-
-NEXUS can connect to a hosted TiDB Cloud database through its MySQL-compatible interface.
-
-To configure your own cloud connection:
-
-1. Create a TiDB Cloud Starter or other suitable cluster.
-2. Create a database.
-3. Import your dataset into the database.
-4. Obtain the connection host, port, username and password.
-5. Open your Streamlit Cloud application's settings.
-6. Add the database credentials under Secrets.
-
-Example:
+Example Streamlit secrets:
 
 ```toml
 MYSQL_HOST = "your_tidb_host"
 MYSQL_PORT = "4000"
-MYSQL_USER = "your_tidb_username"
+MYSQL_USER = "your_full_tidb_username"
 MYSQL_PASSWORD = "your_tidb_password"
 MYSQL_DATABASE = "gaming_db"
 ```
 
-NEXUS enables verified TLS for non-local database connections.
+Use the values provided by your own TiDB cluster. Do not copy example credentials literally.
 
-**Network access:** Configure your database's authorized network rules to permit connections from your deployment environment. Avoid unrestricted public access whenever possible.
+The application configures verified TLS for non-local database hosts. Do not disable certificate or hostname verification to work around a connection error.
+
+**Network security:** Avoid allowing all public IP addresses when a narrower network rule is possible. Follow your database provider's current guidance for configuring access from your hosting environment.
 
 ---
 
-## ☁️ Cloud Deployment
+## Cloud Deployment
 
-The application is deployed using Streamlit Community Cloud.
+The project is deployed on Streamlit Community Cloud:
 
-**Live application:**
+**Live application:** https://online-gaming-log-analysis.streamlit.app/
 
-[https://online-gaming-log-analysis.streamlit.app/](https://online-gaming-log-analysis.streamlit.app/)
+To deploy your own copy:
 
-### Deploy your own instance
-
-1. Fork this repository.
+1. Fork the GitHub repository.
 2. Sign in to Streamlit Community Cloud.
-3. Create a new application.
-4. Select your forked repository.
-5. Set the entry point to `app.py`.
-6. Deploy the application.
-7. Configure database credentials in the application's Secrets settings if using a remote database.
+3. Create a new app and select your fork.
+4. Set `app.py` as the application entry point.
+5. Deploy.
+6. If using a remote database, add the required `MYSQL_*` values under the app's Secrets settings.
+7. Configure the database network access rules and verify that the app can connect.
 
-For a cloud-hosted database, configure the database network access rules and TLS settings correctly.
-
-**Note:** A local MySQL database running on your computer is not automatically accessible to a cloud deployment. Use a hosted database for cloud database connectivity. CSV/Excel upload can be used independently.
+A cloud-hosted app cannot connect to `127.0.0.1` on your personal computer. Use a hosted database for cloud database access. File upload works independently of database configuration.
 
 ---
 
-## 🐘 Apache Hadoop and Sqoop
+## Hadoop and Sqoop Workflow
 
-This project also includes a Hadoop and Sqoop environment to demonstrate database-to-HDFS ingestion.
+The repository includes a Hadoop/Sqoop Docker build context used to demonstrate importing relational database data into HDFS.
 
-### Included components
+The development environment used Hadoop 2.7.7 and Sqoop 1.4.7. These are legacy versions; use an isolated environment and consult the relevant project documentation when adapting the setup.
 
-- Hadoop 2.7.7
-- Apache Sqoop 1.4.7
-- HDFS configuration files
-- Docker build configuration
+### Build the image
 
-### Build the Hadoop/Sqoop image
-
-From the project root:
+From the repository root:
 
 ```bash
-docker build -t hadoop-sqoop ./hadoop-sqoop
+docker build -t gaming-hadoop-sqoop:1.0 ./hadoop-sqoop
 ```
 
-The image provides the Hadoop and Sqoop tools. It does not automatically start HDFS. The NameNode and DataNode must be configured and started separately.
+The image provides the Hadoop and Sqoop tools. Building the image does not, by itself, start HDFS. NameNode and DataNode services must be configured and started separately.
 
-### Typical Sqoop import workflow
+### Sqoop import example
 
-The following is a reproducible command template. Replace the connection details and ensure the MySQL JDBC driver is available in the Sqoop environment.
+The following is a template, not a copy of the exact command used in the original development environment. Run it from an environment that can reach the MySQL server and has the MySQL JDBC driver available.
 
 ```bash
 sqoop import \
@@ -561,51 +458,48 @@ sqoop import \
   --num-mappers 1
 ```
 
-The `-P` option prompts for the database password rather than exposing it in the command.
+The `-P` option prompts for the database password rather than placing it directly in the command.
 
-### Verify imported HDFS data
+For a successful import, ensure:
+
+- MySQL is reachable from the Sqoop container.
+- The database user has permission to read the table.
+- The MySQL JDBC driver is available to Sqoop.
+- HDFS is running and writable.
+- The target HDFS directory does not already exist, or is handled appropriately.
+
+### Verify the HDFS output
 
 ```bash
 hdfs dfs -ls /gaming_logs
 ```
 
-Check the number of imported records:
+For a one-mapper import that creates `part-m-00000`, count its records with:
 
 ```bash
 hdfs dfs -cat /gaming_logs/part-m-00000 | wc -l
 ```
 
-The sample project workflow successfully imported 10,000 gaming records into HDFS.
+The project's development workflow successfully imported 10,000 gaming records into HDFS.
 
-**Important:** The command above is a template for reproducing the workflow, not a record of the exact original command used during development. Configure network access, JDBC drivers and HDFS services for your environment.
+**Important:** The Sqoop/HDFS workflow is a separate data-ingestion demonstration. It is not automatically triggered by the Streamlit dashboard.
 
 ---
 
-## 📂 Project Structure
+## Repository Structure
+
+The main project files are:
 
 ```text
 online-gaming-log-analysis/
-│
 ├── app.py
-│
 ├── gaming_logs.csv
-│
 ├── scripts/
 │   └── load_csv_to_mysql.py
-│
 ├── hadoop-sqoop/
-│   ├── Dockerfile
-│   └── Hadoop/Sqoop configuration files
-│
+│   └── Dockerfile
 ├── results/
 │   └── game_mode_summary.csv
-│
-├── dataset/
-│   └── Your CSV/Excel files
-│
-├── .streamlit/
-│   └── secrets.toml          # Private; never commit
-│
 ├── .env.example
 ├── .gitignore
 ├── Dockerfile
@@ -614,74 +508,60 @@ online-gaming-log-analysis/
 └── README.md
 ```
 
-The `dataset/` directory is intended for user-provided files. Create it when needed.
+The `hadoop-sqoop/` directory also contains the Hadoop/Sqoop configuration and supporting files used by the container build. Private local files such as `.env` and `.streamlit/secrets.toml` should remain untracked.
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
-### 1. MySQL connection failed
+### MySQL connection fails
 
-Check whether the database container is running:
+- Confirm that the database server or Docker container is running.
+- Check the hostname and port.
+- Verify the database name and username.
+- Confirm the password is correct.
+- Check database logs and authorized network rules.
+
+For Docker Compose:
 
 ```bash
 docker compose ps
+docker compose logs
 ```
 
-Check database logs:
+### Streamlit port is already in use
 
-```bash
-docker compose logs mysql
-```
-
-Verify your database credentials in `.env`.
-
-### 2. Port 8501 is already in use
-
-Another application may already be using Streamlit's default port.
-
-Run:
+Start the app on another port:
 
 ```bash
 streamlit run app.py --server.port 8502
 ```
 
-### 3. Port 3307 is already in use
+### Excel upload fails
 
-Change the host-side port mapping in `docker-compose.yml`.
-
-### 4. Excel upload fails
-
-Ensure the required Excel dependencies are installed:
+Check that the relevant Excel-reading dependency is installed. Depending on the file format, this may include:
 
 ```bash
 pip install openpyxl xlrd
 ```
 
-### 5. TiDB Cloud connection fails
+### TiDB Cloud connection fails
 
-Verify:
+Check the host, port, full username, password, database name, authorized network rules, and TLS configuration. Use the connection details supplied by the TiDB console.
 
-- Hostname and port
-- Username and password
-- Database name
-- Public endpoint status
-- Authorized network rules
-- TLS configuration
+### `sqoop` or `hdfs` command is not found
 
-### 6. Hadoop or Sqoop command not found
+Run the command inside the configured Hadoop/Sqoop environment and confirm that the binaries are on `PATH`.
 
-Make sure you are executing the command inside the configured Hadoop/Sqoop environment and that the required binaries are available in your `PATH`.
+### HDFS is in safe mode
 
-### 7. HDFS is in safe mode
-
-Check:
+Check the NameNode state:
 
 ```bash
 hdfs dfsadmin -safemode get
 ```
 
-If the NameNode is healthy and you are ready to accept writes:
+Only if the NameNode and DataNodes are healthy and you intend to enable writes, leave safe mode:
 
 ```bash
 hdfs dfsadmin -safemode leave
@@ -689,94 +569,75 @@ hdfs dfsadmin -safemode leave
 
 ---
 
-## 🔐 Security
+## Security Notes
 
-Please follow these practices when using or deploying NEXUS:
-
-- Never commit `.env` files.
-- Never commit `.streamlit/secrets.toml`.
-- Never hardcode database passwords in Python files.
+- Never commit `.env` or `.streamlit/secrets.toml`.
+- Never hardcode passwords in source code.
 - Use strong, unique database credentials.
 - Use verified TLS for remote database connections.
 - Restrict database network access to trusted sources.
-- Do not expose database root credentials in production.
-- Rotate credentials immediately if they are accidentally published.
+- Avoid using database root credentials in production.
+- Rotate credentials immediately if they are exposed.
+- Review Docker port mappings before exposing services to a network.
 
-The `.env.example` file contains placeholders only and can safely be committed.
+The `.env.example` file should contain placeholders only.
 
----
+## Roadmap
 
-## 🚧 Future Improvements
-
-Potential directions for extending NEXUS:
+Possible future enhancements:
 
 - Apache Spark integration for distributed processing.
-- Direct HDFS data exploration.
-- Real-time gaming event ingestion using Apache Kafka.
+- Direct HDFS data exploration from the dashboard.
+- Real-time event ingestion with Apache Kafka.
 - Advanced log anomaly detection.
-- More data-quality validation rules.
-- Scheduled ETL workflows.
-- User authentication and access control.
-- Automated analytics report generation.
+- Additional data-quality checks.
+- Scheduled ETL pipelines.
+- User authentication and role-based access.
+- Automated report generation.
 - Additional database integrations.
-- Performance optimization for larger datasets.
+- Performance improvements for larger datasets.
 
----
+## Contributing
 
-## 🤝 Contributing
+Contributions, suggestions, and bug reports are welcome.
 
-Contributions, ideas and bug reports are welcome!
+1. Fork the repository.
+2. Create a feature branch:
 
-To contribute:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
 
-1. Fork this repository.
-2. Create a new branch.
+3. Make and test your changes.
+4. Commit your work:
 
-```bash
-git checkout -b feature/your-feature-name
-```
+   ```bash
+   git add .
+   git commit -m "Add: describe your changes"
+   ```
 
-3. Make your changes.
-4. Test your changes locally.
-5. Commit your work.
+5. Push your branch:
 
-```bash
-git add .
-git commit -m "Add: describe your changes"
-```
+   ```bash
+   git push origin feature/your-feature-name
+   ```
 
-6. Push your branch.
+6. Open a Pull Request with a clear description of the changes.
 
-```bash
-git push origin feature/your-feature-name
-```
+For major changes, open an issue first to discuss the proposal.
 
-7. Open a Pull Request describing your changes.
+## License
 
-For major changes, open an issue first to discuss the proposed improvement.
+This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for the full license text.
 
----
-
-## 📜 License
-
-No open-source license has currently been specified for this repository.
-
-If you intend to permit reuse, modification and redistribution, consider adding an MIT License file and updating this section accordingly.
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Amar Kumar**
 
-GitHub: [https://github.com/amarkumar-32](https://github.com/amarkumar-32)
-
-Project: [NEXUS — Online Gaming Log Analysis](https://github.com/amarkumar-32/online-gaming-log-analysis)
-
-Live Demo: [https://online-gaming-log-analysis.streamlit.app/](https://online-gaming-log-analysis.streamlit.app/)
+- GitHub: https://github.com/amarkumar-32
+- Project repository: https://github.com/amarkumar-32/online-gaming-log-analysis
+- Live application: https://online-gaming-log-analysis.streamlit.app/
 
 ---
 
-\<p align="center">   \<strong>◈ NEXUS — Turning Data Into Intelligence.\</strong> \</p>
-
-\<p align="center">   Built with Python, Big Data Technologies and a passion for analytics. \</p>
+**NEXUS — Turning Data Into Intelligence.**
