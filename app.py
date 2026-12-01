@@ -11,11 +11,11 @@ from sqlalchemy.engine import URL
 st.set_page_config(page_title="NEXUS | Data Intelligence", page_icon="◈", layout="wide")
 
 # ----- Theme: holographic, but restrained -----
-CYAN = "#55E6F2"
-AMBER = "#FFB454"
-MINT = "#5CE0B2"
-VIOLET = "#A78BFA"
-TEXT = "#EAF4FA"
+CYAN = "#00FFFF"
+AMBER = "#FFD700"
+MINT = "#FF006E"
+VIOLET = "#FF10F0"
+TEXT = "#C0C0C0"
 
 MISSING_LABEL = "(missing)"
 FILTER_MAX_CARDINALITY = 200  # columns with more distinct values are not offered as filters
@@ -23,38 +23,45 @@ FILTER_MAX_CARDINALITY = 200  # columns with more distinct values are not offere
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
-:root{--cyan:#55E6F2;--ink:#07111F;--panel:#0D1B2A;--line:rgba(148,180,198,.16)}
-.stApp{background:radial-gradient(circle at 82% -10%,rgba(85,230,242,.10),transparent 28%),#07111F;color:#EAF4FA}
-[data-testid="stSidebar"]{background:#0A1623;border-right:1px solid var(--line)}
-[data-testid="stSidebar"] > div{padding-top:1.25rem}
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;900&display=swap');
+:root{--rf-blue:#0080FF;--rf-pink:#FF006E;--rf-pink-text:#FF3D8B;--rf-cyan:#00FFFF;--rf-night:#1A1A2E;--rf-chrome:#C0C0C0;--rf-gold:#FFD700;--rf-magenta:#FF10F0;--rf-line:rgba(0,255,255,.32)}
+.stApp{background:radial-gradient(ellipse at 50% -20%,rgba(255,16,240,.18),transparent 45%),radial-gradient(circle at 85% 10%,rgba(0,128,255,.15),transparent 28%),var(--rf-night);color:var(--rf-cyan);font-family:'Space Mono',monospace}
+.stApp p,.stApp li,.stApp label,.stApp small{color:var(--rf-chrome)}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#111126,#101a32);border-right:1px solid rgba(0,255,255,.35);box-shadow:5px 0 25px rgba(0,128,255,.10)}
+[data-testid="stSidebar"]>div{padding-top:1.25rem}
 .block-container{max-width:1500px;padding:1.25rem 2.25rem 3rem}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;letter-spacing:0!important}
-h1{font-size:2.15rem!important;color:#F2FAFF!important}
-h2,h3{color:#55E6F2!important}
-[data-testid="stMetric"]{min-height:112px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,rgba(16,38,56,.96),rgba(10,27,42,.96));border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-[data-testid="stMetricLabel"] p{color:#A9BCC8!important;letter-spacing:.7px;font-size:.72rem!important;text-transform:uppercase}
-[data-testid="stMetricValue"]{color:#55E6F2!important;font-family:'Space Grotesk',sans-serif;font-size:1.65rem!important}
-[data-testid="stMetricDelta"]{min-height:20px}
-hr{border-color:var(--line)!important}
-.holohero{min-height:150px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,rgba(15,42,58,.92),rgba(10,24,38,.98));padding:28px 32px;position:relative;overflow:hidden}
-.holohero:after{content:"";position:absolute;width:260px;height:260px;right:-110px;top:-160px;border:1px solid rgba(85,230,242,.20);border-radius:50%;box-shadow:0 0 0 34px rgba(85,230,242,.025),0 0 0 68px rgba(85,230,242,.018)}
-.hero-eyebrow{font:700 .68rem 'Manrope';letter-spacing:2px;color:#55E6F2;text-transform:uppercase}
-.hero-main{font:700 2.25rem 'Space Grotesk';letter-spacing:0;color:#F2FAFF;margin:7px 0 4px}
-.hero-sub{color:#91A8B8;font-size:.9rem}
-.hudline{display:flex;align-items:center;min-height:38px;border-left:3px solid #FFB454;padding-left:12px;color:#FFB454;font:700 .75rem 'Manrope';letter-spacing:1.2px;margin:18px 0 10px;text-transform:uppercase}
-.panel{border:1px solid var(--line);background:rgba(13,27,42,.72);border-radius:8px;padding:14px}
-[data-testid="stTabs"]{border-bottom:1px solid var(--line)}
-[data-testid="stTabs"] button{color:#AFC4D1;padding:10px 20px;font-weight:600}
-[data-testid="stTabs"] button[aria-selected="true"]{color:#55E6F2;border-bottom:3px solid #55E6F2}
-[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+h1,h2,h3,h4{font-family:'Orbitron',monospace!important;letter-spacing:.04em!important;text-transform:uppercase}
+h1{color:#fff!important;text-shadow:0 0 12px rgba(0,255,255,.55),0 0 30px rgba(255,16,240,.25);font-size:2.1rem!important}
+h2,h3,h4{color:var(--rf-magenta)!important;text-shadow:0 0 12px rgba(255,16,240,.45)}
+[data-testid="stMetric"]{min-height:112px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,rgba(30,24,56,.96),rgba(12,24,48,.96));border:1px solid var(--rf-cyan);border-radius:2px;padding:16px 18px;box-shadow:0 0 16px rgba(0,255,255,.18),0 0 32px rgba(0,128,255,.15);position:relative}
+[data-testid="stMetricLabel"] p{color:#C0C0C0!important;letter-spacing:1.2px;font-size:.72rem!important;text-transform:uppercase}
+[data-testid="stMetricValue"]{color:var(--rf-cyan)!important;font-family:'Orbitron',monospace;font-size:1.65rem!important;text-shadow:0 0 10px rgba(0,255,255,.45)}
+[data-testid="stMetricDelta"]{min-height:20px;color:var(--rf-gold)}
+hr{border-color:rgba(0,255,255,.25)!important}
+.holohero{min-height:150px;border:2px solid var(--rf-cyan);border-radius:2px;background:linear-gradient(120deg,rgba(255,0,110,.12),rgba(8,18,44,.96) 45%,rgba(0,128,255,.15));padding:28px 32px;position:relative;overflow:hidden;box-shadow:0 0 24px rgba(0,255,255,.20),inset 0 0 22px rgba(255,16,240,.08)}
+.holohero:after{content:'';position:absolute;width:260px;height:260px;right:-110px;top:-160px;border:2px solid rgba(0,255,255,.32);border-radius:50%;box-shadow:0 0 0 34px rgba(0,255,255,.025),0 0 0 68px rgba(255,16,240,.05),0 0 28px rgba(0,255,255,.3)}
+.hero-eyebrow{font:700 .68rem 'Space Mono';letter-spacing:3px;color:var(--rf-cyan);text-transform:uppercase}
+.hero-main{font:900 2.25rem 'Orbitron';letter-spacing:.08em;color:#FF3D8B;margin:7px 0 4px;text-shadow:0 0 12px rgba(255,0,110,.7),0 0 30px rgba(255,16,240,.4);animation:rf-glitch 7s steps(1) infinite}
+.hero-sub{color:#C0C0C0;font-size:.9rem}
+.hudline{display:flex;align-items:center;min-height:38px;border-left:3px solid var(--rf-gold);padding-left:12px;color:var(--rf-gold);font:700 .75rem 'Space Mono';letter-spacing:1.6px;margin:18px 0 10px;text-transform:uppercase;text-shadow:0 0 8px rgba(255,215,0,.3)}
+.panel{border:1px solid var(--rf-cyan);background:rgba(13,27,42,.72);border-radius:2px;padding:14px;box-shadow:0 0 16px rgba(0,255,255,.12)}
+[data-testid="stTabs"]{border-bottom:1px solid var(--rf-line)}
+[data-testid="stTabs"] button{color:#C0C0C0;padding:10px 20px;font-weight:700;font-family:'Space Mono',monospace;text-transform:uppercase}
+[data-testid="stTabs"] button[aria-selected="true"]{color:var(--rf-cyan);border-bottom:3px solid var(--rf-cyan);text-shadow:0 0 10px rgba(0,255,255,.5)}
+[data-testid="stDataFrame"]{border:1px solid var(--rf-cyan);border-radius:2px;overflow:hidden;background:rgba(13,27,42,.82);box-shadow:0 0 14px rgba(0,255,255,.12)}
 [data-testid="stTextInput"],[data-testid="stSelectbox"],[data-testid="stMultiSelect"]{margin-bottom:.2rem}
 [data-testid="stVerticalBlock"]{gap:.75rem}
-[data-testid="stDownloadButton"] button{border:1px solid rgba(85,230,242,.35);border-radius:6px;min-height:42px}
+[data-testid="stDownloadButton"] button,[data-testid="stButton"] button{border:2px solid var(--rf-cyan);border-radius:2px;min-height:42px;background:rgba(0,255,255,.06);color:#fff;font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.08em;box-shadow:0 0 16px rgba(0,255,255,.25),inset 0 0 12px rgba(0,255,255,.08);transition:box-shadow 150ms ease,transform 150ms ease}
+[data-testid="stDownloadButton"] button:hover,[data-testid="stButton"] button:hover{box-shadow:0 0 30px rgba(0,255,255,.65),inset 0 0 18px rgba(0,255,255,.15)}
+[data-testid="stButton"] button:active{transform:translateY(1px)}
+[data-testid="stButton"] button:focus-visible,[data-testid="stDownloadButton"] button:focus-visible{outline:3px solid var(--rf-gold)!important;outline-offset:3px!important}
 [data-testid="stSidebar"] [data-testid="stRadio"]{padding:8px 0}
-[data-testid="stSidebar"] [data-testid="stSelectbox"] > div,[data-testid="stSidebar"] [data-testid="stMultiSelect"] > div{max-width:100%}
-[data-testid="stButton"] button{border-radius:6px;min-height:42px}
-[data-testid="stDataFrame"]{background:rgba(13,27,42,.82)}
+[data-testid="stSidebar"] [data-testid="stSelectbox"]>div,[data-testid="stSidebar"] [data-testid="stMultiSelect"]>div{max-width:100%}
+input,textarea{border-color:rgba(0,255,255,.4)!important}
+/* subtle CRT overlay */
+.stApp:after{content:'';position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.12;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 2px,rgba(0,0,0,.45) 2px,rgba(0,0,0,.45) 4px)}
+@keyframes rf-glitch{0%,92%,100%{transform:none}94%{transform:translateX(-2px);text-shadow:2px 0 var(--rf-cyan),-2px 0 var(--rf-magenta)}96%{transform:translateX(2px);text-shadow:-2px 0 var(--rf-blue),2px 0 var(--rf-pink)}}
+@media(prefers-reduced-motion:reduce){.hero-main{animation:none!important}[data-testid="stButton"] button,[data-testid="stDownloadButton"] button{transition:none!important}}
 </style>
 """,
     unsafe_allow_html=True,
@@ -308,7 +315,7 @@ with tabs[0]:
         fig.update_layout(
             **DARK_LAYOUT,
             title_font=dict(color=CYAN, size=18),
-            colorway=[CYAN, AMBER, MINT, VIOLET, "#FF7799"],
+            colorway=[CYAN, "#FF006E", AMBER, VIOLET, "#0080FF"],
             height=470,
             margin=dict(l=10, r=10, t=50, b=10),
         )
