@@ -1,0 +1,40 @@
+# NEXUS stack: MySQL database + Streamlit dashboard.
+# Set the password in a .env file next to this file (see .env.example).
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: gaming-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your private .env file}
+      MYSQL_DATABASE: gaming_db
+    ports:
+      - "3307:3306"            # host port 3307 -> container 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your private .env file}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    container_name: nexus-dashboard
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your private .env file}
+      MYSQL_DATABASE: gaming_db
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./dataset:/app/dataset:ro   # place CSV/Excel files here to load them with scripts/
+
+volumes:
+  mysql_data:

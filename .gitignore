@@ -5,3 +5,11 @@ __pycache__/
 .DS_Store
 .env
 .streamlit/secrets.toml
+
+# Local database credentials
+.env
+.streamlit/secrets.toml
+
+# Python environments
+.venv/
+__pycache__/
